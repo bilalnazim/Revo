@@ -1,0 +1,69 @@
+# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+
+# dependencies
+/node_modules
+/.pnp
+.pnp.*
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/versions
+
+# testing
+/coverage
+
+# next.js
+/.next/
+/out/
+
+# production
+/build
+
+# misc
+.DS_Store
+*.pem
+
+# debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# env files (can opt-in for committing if needed)
+.env*
+
+# vercel
+.vercel
+
+# typescript
+*.tsbuildinfo
+next-env.d.ts
+
+# Local development document store (see src/lib/store/file-store.ts)
+.revo-data/
+
+# but the example is meant to be shared
+!.env.example
+
+# production secrets for deploy/compose.yml
+/deploy/.env
+
+# ---- server-only files (never commit; the repo may be public) ----
+# Caddyfile variants used by /root/revo-offline.sh on the server
+/deploy/Caddyfile.*
+/deploy/.env*
+!/deploy/.env.example
+# crash dumps, backups, DB dumps, uploads
+/core
+/core.*
+*.sql.gz
+*.dump
+*.tgz
+*.bak
+*.bak-*
+/backups/
+/uploads/
+# Claude Code: share the project skill, keep personal settings local
+/.claude/*
+!/.claude/skills/

@@ -1,0 +1,31 @@
+# Local development database. Not a deployment artifact.
+#
+#   docker compose up -d
+#   npm run db:migrate
+#
+# Port 3310 rather than 3306, so this does not collide with a MySQL you are
+# already running for something else.
+services:
+  db:
+    image: mysql:8.4
+    container_name: revo-mysql-dev
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: revo-dev-root
+      MYSQL_DATABASE: revo
+      MYSQL_USER: revo
+      MYSQL_PASSWORD: revo-dev
+    ports:
+      - '3310:3306'
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+    volumes:
+      - revo-mysql-data:/var/lib/mysql
+    healthcheck:
+      test: ['CMD', 'mysqladmin', 'ping', '-h', '127.0.0.1', '-uroot', '-prevo-dev-root']
+      interval: 5s
+      retries: 10
+
+volumes:
+  revo-mysql-data:

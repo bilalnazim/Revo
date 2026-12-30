@@ -1,0 +1,15 @@
+node_modules
+.next
+.env
+.env.*
+!.env.example
+.revo-data
+.claude
+docs
+Dockerfile
+docker-compose.yml
+deploy
+*.log
+tsconfig.tsbuildinfo
+.git
+.github

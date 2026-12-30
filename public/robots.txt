@@ -1,0 +1,6 @@
+# Documents and papers are behind sign-in and personal; nothing there is for
+# an index. The survey and the front pages may be crawled.
+User-agent: *
+Disallow: /documents/
+Disallow: /papers/
+Disallow: /arc/results
